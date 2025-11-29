@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Quizzes{% endblock %}
+{% block content %}
+<h2 class="mb-4 text-center">Available Quizzes</h2>
+<div class="row">
+    {% for subj in subjects %}
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 text-center">
+                <h5>{{ subj.name }}</h5>
+                <a href="{{ url_for('take_quiz', subject_id=subj.id) }}" class="btn btn-primary mt-2">Start Quiz</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

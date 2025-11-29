@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4 text-center">Dashboard</h2>
+<p class="text-center">Hello, {{ user.username }}! Your role: {{ user.role|capitalize }}</p>
+{% endblock %}

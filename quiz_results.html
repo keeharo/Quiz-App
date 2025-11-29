@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+<h2 class="mb-4 text-center">Your Quiz Results</h2>
+<table class="table table-striped text-white">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Date Taken</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for res in results %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ res.subject_name }}</td>
+            <td>{{ res.score }}/{{ res.total_questions }}</td>
+            <td>{{ res.taken_on }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
